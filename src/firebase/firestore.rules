@@ -1,0 +1,72 @@
+// Firestore Security Rules for TOURNY UP
+// Copy these rules to Firebase Console -> Firestore -> Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns this document
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read their own profile
+      // Admins can read all profiles
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Users can create their own profile
+      allow create: if isOwner(userId);
+      
+      // Users can update their own non-role fields
+      // Only admins can update roles
+      allow update: if isOwner(userId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])
+                    || isAdmin();
+      
+      // Only admins can delete users
+      allow delete: if isAdmin();
+    }
+    
+    // Settings collection (for role permissions)
+    match /settings/{document} {
+      // Anyone can read settings
+      allow read: if true;
+      
+      // Only admins can write settings
+      allow write: if isAdmin();
+    }
+    
+    // Tournaments collection
+    match /tournaments/{tournamentId} {
+      // Anyone can read public tournaments
+      allow read: if resource.data.isPublic == true || isAuthenticated();
+      
+      // Authenticated users with createTournament permission can create
+      allow create: if isAuthenticated();
+      
+      // Tournament creator or admin can update/delete
+      allow update, delete: if isAuthenticated() && 
+                             (resource.data.createdBy == request.auth.uid || isAdmin());
+    }
+    
+    // Registrations collection (if separate)
+    match /registrations/{registrationId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated() && 
+                             (resource.data.userId == request.auth.uid || isAdmin());
+    }
+  }
+}

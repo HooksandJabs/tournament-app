@@ -1,0 +1,394 @@
+/* ═══════════════════════════════════════════════════════════════════
+   TOURNY UP — Global Dark Esports Theme
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Variables (Theme Tokens) ──────────────────────────────── */
+:root {
+  --tu-bg-deep: #0f0f1a;
+  --tu-bg-base: #1a1a2e;
+  --tu-bg-elevated: #16213e;
+  --tu-bg-surface: rgba(26, 26, 46, 0.8);
+  --tu-bg-surface-hover: rgba(0, 212, 255, 0.05);
+  --tu-bg-input: rgba(0, 0, 0, 0.3);
+  --tu-bg-card: rgba(26, 26, 46, 0.6);
+
+  --tu-border: rgba(255, 255, 255, 0.06);
+  --tu-border-light: rgba(255, 255, 255, 0.1);
+  --tu-border-accent: rgba(0, 212, 255, 0.15);
+
+  --tu-text-bright: #f0f6fc;
+  --tu-text-primary: #e6f1ff;
+  --tu-text-normal: #ccd6f6;
+  --tu-text-muted: #8892b0;
+  --tu-text-dim: #484f58;
+
+  --tu-accent-cyan: #00d4ff;
+  --tu-accent-green: #00c853;
+  --tu-accent-gold: #ffd60a;
+  --tu-accent-red: #ff5252;
+  --tu-accent-purple: #e040fb;
+
+  --tu-radius-sm: 6px;
+  --tu-radius-md: 10px;
+  --tu-radius-lg: 14px;
+  --tu-radius-xl: 16px;
+
+  --tu-font-heading: 'Rajdhani', 'Segoe UI', sans-serif;
+  --tu-font-body: 'Outfit', 'Segoe UI', sans-serif;
+}
+
+/* ── Google Fonts Import ───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Global Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--tu-bg-deep);
+  color: var(--tu-text-normal);
+  font-family: var(--tu-font-body);
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+main {
+  background: linear-gradient(180deg, var(--tu-bg-deep) 0%, var(--tu-bg-base) 40%, var(--tu-bg-elevated) 100%);
+  min-height: calc(100vh - 64px);
+}
+
+/* ── Typography ────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--tu-font-heading);
+  color: var(--tu-text-bright);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+a { color: var(--tu-accent-cyan); text-decoration: none; }
+a:hover { color: #33ddff; }
+
+/* ── Navbar ────────────────────────────────────────────────────── */
+.navbar {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.navbar-dark,
+.navbar.bg-dark {
+  background: linear-gradient(90deg, #0a0a14 0%, #12121f 50%, #0a0a14 100%) !important;
+  border-bottom: 1px solid var(--tu-border-accent) !important;
+  backdrop-filter: blur(12px);
+  padding: 0 !important;
+}
+
+.navbar-brand {
+  font-family: var(--tu-font-heading) !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  letter-spacing: 0.08em !important;
+  background: linear-gradient(135deg, var(--tu-accent-cyan), var(--tu-accent-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-nav .nav-link {
+  color: var(--tu-text-muted) !important;
+  font-family: var(--tu-font-body);
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 20px 16px !important;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--tu-accent-cyan) !important;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--tu-accent-cyan);
+  transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 60%;
+}
+
+/* ── Bootstrap Card Override ───────────────────────────────────── */
+.card {
+  background: var(--tu-bg-card) !important;
+  border: 1px solid var(--tu-border) !important;
+  border-radius: var(--tu-radius-lg) !important;
+  color: var(--tu-text-normal) !important;
+  backdrop-filter: blur(8px);
+  padding: 0;
+}
+
+.card-header {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border-bottom: 1px solid var(--tu-border) !important;
+  color: var(--tu-text-bright) !important;
+}
+
+.card-body { color: var(--tu-text-normal) !important; }
+.card-title { color: var(--tu-text-bright) !important; }
+.card-text { color: var(--tu-text-muted) !important; }
+
+/* ── Bootstrap Form Override ───────────────────────────────────── */
+.form-control,
+.form-select {
+  background: var(--tu-bg-input) !important;
+  border: 1px solid var(--tu-border-light) !important;
+  border-radius: var(--tu-radius-md) !important;
+  color: var(--tu-text-normal) !important;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(0, 0, 0, 0.45) !important;
+  border-color: var(--tu-accent-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1) !important;
+  color: var(--tu-text-bright) !important;
+}
+
+.form-control::placeholder { color: var(--tu-text-dim) !important; }
+.form-label { color: var(--tu-text-muted) !important; font-weight: 600; font-size: 0.85rem; }
+
+.form-check-input {
+  background-color: var(--tu-bg-input) !important;
+  border-color: var(--tu-border-light) !important;
+}
+
+.form-check-input:checked {
+  background-color: var(--tu-accent-cyan) !important;
+  border-color: var(--tu-accent-cyan) !important;
+}
+
+.form-check-label { color: var(--tu-text-normal) !important; }
+
+/* ── Bootstrap Alert Override ──────────────────────────────────── */
+.alert { border-radius: var(--tu-radius-md) !important; }
+.alert-danger { background: #ff525218 !important; border-color: #ff525240 !important; color: #ff8a80 !important; }
+.alert-success { background: #00c85318 !important; border-color: #00c85340 !important; color: #69f0ae !important; }
+.alert-warning { background: #ffd60a18 !important; border-color: #ffd60a40 !important; color: #ffe066 !important; }
+.alert-info { background: #00d4ff10 !important; border-color: #00d4ff30 !important; color: #8ecae6 !important; }
+
+/* ── Bootstrap Table Override ──────────────────────────────────── */
+.table { color: var(--tu-text-normal) !important; }
+.table > thead { background: rgba(0,0,0,0.3); }
+.table > thead > tr > th {
+  color: var(--tu-text-muted) !important;
+  border-bottom: 1px solid var(--tu-border) !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.table > tbody > tr { border-bottom: 1px solid rgba(255,255,255,0.03) !important; }
+.table > tbody > tr > td { color: var(--tu-text-normal) !important; border: none !important; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { background: rgba(0,0,0,0.15) !important; color: var(--tu-text-normal) !important; }
+.table-hover > tbody > tr:hover > * { background: var(--tu-bg-surface-hover) !important; color: var(--tu-text-normal) !important; }
+
+/* ── Bootstrap Button Override ─────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #00b4d8, #0096c7) !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: var(--tu-radius-md) !important;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #00c4e8, #00a6d7) !important;
+  box-shadow: 0 4px 20px rgba(0, 180, 216, 0.3);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #00c853, #00e676) !important;
+  border: none !important;
+  color: #0a0a0a !important;
+  font-weight: 700;
+  border-radius: var(--tu-radius-md) !important;
+}
+.btn-success:hover { box-shadow: 0 4px 20px rgba(0, 200, 83, 0.3); }
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff5252, #ff1744) !important;
+  border: none !important;
+  font-weight: 600;
+  border-radius: var(--tu-radius-md) !important;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #ffd60a, #ffab00) !important;
+  border: none !important;
+  color: #0a0a0a !important;
+  font-weight: 700;
+  border-radius: var(--tu-radius-md) !important;
+}
+
+.btn-outline-primary { color: var(--tu-accent-cyan) !important; border-color: var(--tu-accent-cyan) !important; }
+.btn-outline-primary:hover { background: rgba(0,212,255,0.1) !important; color: var(--tu-accent-cyan) !important; }
+
+.btn-outline-secondary { color: var(--tu-text-muted) !important; border-color: var(--tu-border-light) !important; }
+.btn-outline-secondary:hover { background: rgba(255,255,255,0.05) !important; color: var(--tu-text-normal) !important; }
+
+.btn-outline-danger { color: var(--tu-accent-red) !important; border-color: rgba(255,82,82,0.4) !important; }
+.btn-outline-danger:hover { background: rgba(255,82,82,0.1) !important; }
+
+.btn-outline-success { color: var(--tu-accent-green) !important; border-color: rgba(0,200,83,0.4) !important; }
+.btn-outline-success:hover { background: rgba(0,200,83,0.1) !important; }
+
+.btn-outline-light {
+  color: var(--tu-text-normal) !important;
+  border-color: var(--tu-border-light) !important;
+  border-radius: var(--tu-radius-md) !important;
+  font-weight: 600;
+}
+.btn-outline-light:hover {
+  background: rgba(255,255,255,0.05) !important;
+  color: var(--tu-text-bright) !important;
+}
+
+/* ── Bootstrap Badge Override ──────────────────────────────────── */
+.badge { font-weight: 600; letter-spacing: 0.03em; }
+.badge.bg-primary { background: #00b4d830 !important; color: var(--tu-accent-cyan) !important; border: 1px solid #00b4d850; }
+.badge.bg-secondary { background: rgba(136,146,176,0.15) !important; color: var(--tu-text-muted) !important; border: 1px solid rgba(136,146,176,0.25); }
+.badge.bg-success { background: #00c85320 !important; color: var(--tu-accent-green) !important; border: 1px solid #00c85340; }
+.badge.bg-warning { background: #ffd60a20 !important; color: var(--tu-accent-gold) !important; border: 1px solid #ffd60a40; }
+.badge.bg-danger { background: #ff525220 !important; color: var(--tu-accent-red) !important; border: 1px solid #ff525240; }
+.badge.bg-info { background: #00d4ff18 !important; color: #8ecae6 !important; border: 1px solid #00d4ff30; }
+
+/* ── Bootstrap Nav Tabs Override ───────────────────────────────── */
+.nav-tabs { border-bottom: 2px solid var(--tu-border) !important; }
+.nav-tabs .nav-link {
+  color: var(--tu-text-muted) !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 20px;
+  transition: all 0.2s ease;
+}
+.nav-tabs .nav-link.active {
+  color: var(--tu-accent-cyan) !important;
+  background: rgba(0,212,255,0.06) !important;
+  border-bottom: 2px solid var(--tu-accent-cyan) !important;
+}
+.nav-tabs .nav-link:hover:not(.active) {
+  color: var(--tu-text-normal) !important;
+  border-color: transparent !important;
+}
+
+/* ── Bootstrap ListGroup Override ──────────────────────────────── */
+.list-group-item {
+  background: rgba(0,0,0,0.2) !important;
+  border: 1px solid var(--tu-border) !important;
+  color: var(--tu-text-normal) !important;
+  transition: background 0.15s ease;
+}
+.list-group-item:hover,
+.list-group-item.list-group-item-action:hover {
+  background: var(--tu-bg-surface-hover) !important;
+  color: var(--tu-text-bright) !important;
+}
+
+/* ── Bootstrap ProgressBar Override ────────────────────────────── */
+.progress {
+  background: rgba(0,0,0,0.3) !important;
+  border-radius: var(--tu-radius-sm) !important;
+}
+.progress-bar { border-radius: var(--tu-radius-sm) !important; }
+
+/* ── Bootstrap Modal Override ──────────────────────────────────── */
+.modal-content {
+  background: var(--tu-bg-base) !important;
+  border: 1px solid var(--tu-border-light) !important;
+  border-radius: var(--tu-radius-xl) !important;
+  color: var(--tu-text-normal) !important;
+}
+.modal-header {
+  border-bottom: 1px solid var(--tu-border) !important;
+  color: var(--tu-text-bright) !important;
+}
+.modal-header .modal-title { color: var(--tu-text-bright) !important; }
+.modal-header .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+.modal-footer { border-top: 1px solid var(--tu-border) !important; }
+.modal-backdrop.show { background: rgba(1,4,9,0.85) !important; backdrop-filter: blur(4px); }
+
+/* ── Bootstrap Spinner ─────────────────────────────────────────── */
+.spinner-border { color: var(--tu-accent-cyan) !important; }
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--tu-bg-deep); }
+::-webkit-scrollbar-thumb { background: #2a2a4a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a5a; }
+
+/* ── Twitch / Stream Overrides ─────────────────────────────────── */
+.twitch-login-btn {
+  background: linear-gradient(135deg, #00b4d8, #0096c7);
+  border: none;
+  border-radius: var(--tu-radius-md);
+  font-weight: 600;
+}
+.twitch-login-btn:hover { box-shadow: 0 4px 20px rgba(0,180,216,0.3); }
+
+.twitch-logout-btn {
+  background: linear-gradient(135deg, #ff5252, #ff1744);
+  border: none;
+  border-radius: var(--tu-radius-sm);
+}
+
+.stream-card {
+  border: 1px solid var(--tu-border) !important;
+  background: var(--tu-bg-card);
+  border-radius: var(--tu-radius-lg);
+}
+.stream-card:hover { border-color: var(--tu-accent-cyan) !important; box-shadow: 0 4px 20px rgba(0,212,255,0.1); }
+.stream-info h3 { color: var(--tu-accent-cyan); }
+.stream-info p { color: var(--tu-text-muted); }
+.viewers { color: var(--tu-accent-red) !important; }
+
+/* ── Utility: Container Fixes ──────────────────────────────────── */
+.container-fluid {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 5% !important;
+}
+
+/* ── Selection ─────────────────────────────────────────────────── */
+::selection { background: rgba(0, 212, 255, 0.25); color: #fff; }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .container-fluid { padding: 0 3% !important; }
+}
+
+@media (max-width: 576px) {
+  .container-fluid { padding: 0 2% !important; }
+}

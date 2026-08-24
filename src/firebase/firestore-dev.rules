@@ -1,0 +1,14 @@
+// DEVELOPMENT ONLY - Firestore Security Rules
+// These rules allow authenticated users to read/write
+// Replace with production rules before deployment!
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow authenticated users to read/write everything
+    // WARNING: Only use in development!
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
